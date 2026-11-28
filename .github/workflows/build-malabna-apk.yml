@@ -1,0 +1,50 @@
+name: Build MALABNA demo APK
+
+on:
+  push:
+    branches:
+      - malabna-demo-preview
+    paths:
+      - 'demo-preview/MALABNA-Demo-Android-Project.zip'
+      - '.github/workflows/build-malabna-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          mkdir -p /tmp/malabna-project
+          unzip -q demo-preview/MALABNA-Demo-Android-Project.zip -d /tmp/malabna-project
+          test -f /tmp/malabna-project/MALABNA-Demo/settings.gradle
+          test -f /tmp/malabna-project/MALABNA-Demo/app/build.gradle
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.0.2'
+
+      - name: Build debug APK
+        working-directory: /tmp/malabna-project/MALABNA-Demo
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MALABNA-debug-APK
+          path: /tmp/malabna-project/MALABNA-Demo/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
