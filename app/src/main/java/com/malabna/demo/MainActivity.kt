@@ -54,7 +54,7 @@ class MainActivity:Activity() {
         bottom.removeAllViews()
         listOf(Triple("الرئيسية","⌂",""),Triple("المباريات","▣",""),Triple("الترتيب","≡",""),Triple("الفرق","⚑",""),Triple("الهدافون","★",""),Triple("الإدارة","⚙","")).forEach{item->
             val cell=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;gravity=Gravity.CENTER;setOnClickListener{if(item.first=="الإدارة"&&!admin)login() else {tab=item.first;render()}}}
-            cell.addView(TextView(this).apply{text=item.second;textSize=19f;gravity=Gravity.CENTER;setTextColor(if(tab==it.first)green else muted)})
+            cell.addView(TextView(this).apply{text=item.second;textSize=19f;gravity=Gravity.CENTER;setTextColor(if(tab==item.first)green else muted)})
             cell.addView(TextView(this).apply{text=item.first;textSize=9f;gravity=Gravity.CENTER;setTextColor(if(tab==item.first)green else muted);typeface=if(tab==item.first)Typeface.DEFAULT_BOLD else Typeface.DEFAULT})
             bottom.addView(cell,LinearLayout.LayoutParams(0,-1,1f))
         }
