@@ -52,10 +52,10 @@ class MainActivity:Activity() {
     }
     private fun nav() {
         bottom.removeAllViews()
-        listOf(Triple("الرئيسية","⌂",""),Triple("المباريات","▣",""),Triple("الترتيب","≡",""),Triple("الفرق","⚑",""),Triple("الهدافون","★",""),Triple("الإدارة","⚙","")).forEach{it->
-            val cell=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;gravity=Gravity.CENTER;setOnClickListener{if(it.first=="الإدارة"&&!admin)login() else {tab=it.first;render()}}}
-            cell.addView(TextView(this).apply{text=it.second;textSize=19f;gravity=Gravity.CENTER;setTextColor(if(tab==it.first)green else muted)})
-            cell.addView(TextView(this).apply{text=it.first;textSize=9f;gravity=Gravity.CENTER;setTextColor(if(tab==it.first)green else muted);typeface=if(tab==it.first)Typeface.DEFAULT_BOLD else Typeface.DEFAULT})
+        listOf(Triple("الرئيسية","⌂",""),Triple("المباريات","▣",""),Triple("الترتيب","≡",""),Triple("الفرق","⚑",""),Triple("الهدافون","★",""),Triple("الإدارة","⚙","")).forEach{item->
+            val cell=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;gravity=Gravity.CENTER;setOnClickListener{if(item.first=="الإدارة"&&!admin)login() else {tab=item.first;render()}}}
+            cell.addView(TextView(this).apply{text=item.second;textSize=19f;gravity=Gravity.CENTER;setTextColor(if(tab==it.first)green else muted)})
+            cell.addView(TextView(this).apply{text=item.first;textSize=9f;gravity=Gravity.CENTER;setTextColor(if(tab==item.first)green else muted);typeface=if(tab==item.first)Typeface.DEFAULT_BOLD else Typeface.DEFAULT})
             bottom.addView(cell,LinearLayout.LayoutParams(0,-1,1f))
         }
     }
@@ -79,7 +79,7 @@ class MainActivity:Activity() {
     private fun matchCard(m:Match,editable:Boolean){
         val c=card();val top=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL;layoutDirection=View.LAYOUT_DIRECTION_LTR}
         top.addView(TextView(this).apply{text=if(m.hg>=0)"انتهت" else "قادمة";textSize=10f;setTextColor(if(m.hg>=0)green else gold);background=shape(if(m.hg>=0)Color.rgb(24,59,51) else Color.rgb(58,48,31),20);setPadding(dp(10),dp(6),dp(10),dp(6))})
-        top.addView(View(this),LinearLayout.LayoutParams(0,1,1f));top.addView(txt(m.date,11,muted));c.addView(top)
+        top.addView(View(this@MainActivity),LinearLayout.LayoutParams(0,1,1f));top.addView(txt(m.date,11,muted));c.addView(top)
         val row=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER;layoutDirection=View.LAYOUT_DIRECTION_LTR;setPadding(0,dp(14),0,dp(10))}
         row.addView(teamSide(m.home),LinearLayout.LayoutParams(0,-2,1f))
         row.addView(TextView(this).apply{text=if(m.hg>=0)"${m.hg} : ${m.ag}" else "VS";textSize=if(m.hg>=0)23f else 15f;typeface=Typeface.DEFAULT_BOLD;setTextColor(if(m.hg>=0)white else gold);gravity=Gravity.CENTER;background=shape(Color.rgb(30,48,61),14);setPadding(dp(12),dp(9),dp(12),dp(9))})
